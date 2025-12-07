@@ -21,8 +21,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.tooling.preview.Preview
 import coil.compose.AsyncImage
 import com.example.milewebmusicplayer.data.model.Track
+import com.example.milewebmusicplayer.ui.theme.MileWebMusicPlayerTheme
 import com.example.milewebmusicplayer.ui.viewmodel.MusicUiState
 import com.example.milewebmusicplayer.ui.viewmodel.SortOption
 
@@ -156,6 +158,7 @@ fun HomeScreen(
                         TrackItem(
                             track = track,
                             isCurrentTrack = track.id == uiState.currentTrack?.id,
+                            isPlaying = uiState.isPlaying && track.id == uiState.currentTrack?.id,
                             onClick = { onTrackClick(track) },
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
                         )
@@ -352,5 +355,40 @@ private fun getGreeting(): String {
         in 0..11 -> "Morning"
         in 12..16 -> "Afternoon"
         else -> "Evening"
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun HomeScreenPreview() {
+    MileWebMusicPlayerTheme {
+        HomeScreen(
+            uiState = MusicUiState(
+                tracks = listOf(
+                    Track(
+                        id = "1",
+                        name = "Beautiful Song",
+                        artistName = "Amazing Artist",
+                        duration = 180,
+                        audioUrl = "https://example.com/audio1.mp3",
+                        imageUrl = "https://example.com/image1.jpg",
+                        albumName = "Great Album"
+                    ),
+                    Track(
+                        id = "2",
+                        name = "Wonderful Track",
+                        artistName = "Cool Band",
+                        duration = 210,
+                        audioUrl = "https://example.com/audio2.mp3",
+                        imageUrl = "https://example.com/image2.jpg",
+                        albumName = "Awesome Album"
+                    )
+                ),
+                isLoading = false
+            ),
+            onTrackClick = {},
+            onSortClick = {},
+            onRetryClick = {}
+        )
     }
 }

@@ -20,10 +20,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.milewebmusicplayer.data.model.Track
+import com.example.milewebmusicplayer.ui.theme.MileWebMusicPlayerTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -258,4 +260,31 @@ private fun formatTime(milliseconds: Long): String {
     val minutes = totalSeconds / 60
     val seconds = totalSeconds % 60
     return String.format("%d:%02d", minutes, seconds)
+}
+
+@Preview(showBackground = true)
+@Composable
+fun NowPlayingScreenPreview() {
+    MileWebMusicPlayerTheme {
+        NowPlayingScreen(
+            track = Track(
+                id = "1",
+                name = "Amazing Song Playing Now",
+                artistName = "Famous Artist",
+                duration = 240,
+                audioUrl = "https://example.com/audio.mp3",
+                imageUrl = "https://example.com/image.jpg",
+                albumName = "Hit Album"
+            ),
+            isPlaying = true,
+            currentPosition = 60000,
+            hasNext = true,
+            hasPrevious = true,
+            onPlayPauseClick = {},
+            onNextClick = {},
+            onPreviousClick = {},
+            onSeekTo = {},
+            onBackClick = {}
+        )
+    }
 }

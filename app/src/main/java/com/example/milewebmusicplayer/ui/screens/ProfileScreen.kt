@@ -21,9 +21,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
+import com.example.milewebmusicplayer.data.model.Track
+import com.example.milewebmusicplayer.ui.theme.MileWebMusicPlayerTheme
 import com.example.milewebmusicplayer.ui.viewmodel.MusicUiState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -387,5 +390,28 @@ suspend fun shareApk(context: Context) {
                 Toast.makeText(context, "Failed to share APK: ${e.message}", Toast.LENGTH_SHORT).show()
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ProfileScreenPreview() {
+    MileWebMusicPlayerTheme {
+        ProfileScreen(
+            uiState = MusicUiState(
+                tracks = listOf(
+                    Track(
+                        id = "1",
+                        name = "Sample Track",
+                        artistName = "Sample Artist",
+                        duration = 180,
+                        audioUrl = "https://example.com/audio.mp3",
+                        imageUrl = "https://example.com/image.jpg",
+                        albumName = "Sample Album"
+                    )
+                ),
+                isLoading = false
+            )
+        )
     }
 }

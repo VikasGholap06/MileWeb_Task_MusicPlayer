@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.navigation.NavHostController
@@ -392,5 +393,26 @@ fun MiniPlayer(
                 )
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun MiniPlayerPreview() {
+    MileWebMusicPlayerTheme {
+        MiniPlayer(
+            track = Track(
+                id = "1",
+                name = "Mini Player Song Preview",
+                artistName = "Artist Name",
+                duration = 180,
+                audioUrl = "https://example.com/audio.mp3",
+                imageUrl = "https://example.com/image.jpg",
+                albumName = "Album Name"
+            ),
+            isPlaying = true,
+            onPlayPauseClick = {},
+            onClick = {}
+        )
     }
 }

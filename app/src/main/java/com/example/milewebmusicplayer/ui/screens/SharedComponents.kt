@@ -20,10 +20,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.milewebmusicplayer.data.model.Track
+import com.example.milewebmusicplayer.ui.theme.MileWebMusicPlayerTheme
 import com.example.milewebmusicplayer.ui.viewmodel.SortOption
 
 @Composable
@@ -108,6 +110,7 @@ fun FilterChipItem(
 fun TrackItem(
     track: Track,
     isCurrentTrack: Boolean,
+    isPlaying: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -115,7 +118,7 @@ fun TrackItem(
     val infiniteTransition = rememberInfiniteTransition(label = "pulse")
     val scale by infiniteTransition.animateFloat(
         initialValue = 1f,
-        targetValue = if (isCurrentTrack) 1.1f else 1f,
+        targetValue = if (isCurrentTrack && isPlaying) 1.1f else 1f,
         animationSpec = infiniteRepeatable(
             animation = tween(600, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
@@ -261,5 +264,58 @@ fun TrackItem(
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun TrackItemPreview() {
+    MileWebMusicPlayerTheme {
+        TrackItem(
+            track = Track(
+                id = "1",
+                name = "Preview Song Title",
+                artistName = "Preview Artist",
+                duration = 180,
+                audioUrl = "https://example.com/audio.mp3",
+                imageUrl = "https://example.com/image.jpg",
+                albumName = "Preview Album"
+            ),
+            isCurrentTrack = false,
+            isPlaying = false,
+            onClick = {}
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun TrackItemPlayingPreview() {
+    MileWebMusicPlayerTheme {
+        TrackItem(
+            track = Track(
+                id = "1",
+                name = "Currently Playing Song",
+                artistName = "Famous Artist",
+                duration = 210,
+                audioUrl = "https://example.com/audio.mp3",
+                imageUrl = "https://example.com/image.jpg",
+                albumName = "Hit Album"
+            ),
+            isCurrentTrack = true,
+            isPlaying = true,
+            onClick = {}
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun SortFilterSectionPreview() {
+    MileWebMusicPlayerTheme {
+        SortFilterSection(
+            currentSort = SortOption.NAME_ASC,
+            onSortClick = {}
+        )
     }
 }

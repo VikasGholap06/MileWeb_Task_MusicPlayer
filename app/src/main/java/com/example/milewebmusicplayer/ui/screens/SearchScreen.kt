@@ -17,9 +17,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.milewebmusicplayer.data.model.Track
+import com.example.milewebmusicplayer.ui.theme.MileWebMusicPlayerTheme
 import com.example.milewebmusicplayer.ui.viewmodel.MusicUiState
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -123,6 +125,7 @@ fun SearchScreen(
                         TrackItem(
                             track = track,
                             isCurrentTrack = track.id == uiState.currentTrack?.id,
+                            isPlaying = uiState.isPlaying && track.id == uiState.currentTrack?.id,
                             onClick = { onTrackClick(track) }
                         )
                     }
@@ -210,6 +213,30 @@ fun NoSearchResults(
             "Try searching for \"$query\" with different keywords",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun SearchScreenPreview() {
+    MileWebMusicPlayerTheme {
+        SearchScreen(
+            uiState = MusicUiState(
+                tracks = listOf(
+                    Track(
+                        id = "1",
+                        name = "Searching Song",
+                        artistName = "Search Artist",
+                        duration = 195,
+                        audioUrl = "https://example.com/audio.mp3",
+                        imageUrl = "https://example.com/image.jpg",
+                        albumName = "Search Album"
+                    )
+                ),
+                isLoading = false
+            ),
+            onTrackClick = {}
         )
     }
 }
