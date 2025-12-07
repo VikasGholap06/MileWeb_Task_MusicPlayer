@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- External cache directory for sharing APK -->
+    <external-cache-path 
+        name="shared_apks" 
+        path="shared_apks/" />
+    
+    <!-- External files directory -->
+    <external-files-path 
+        name="external_files" 
+        path="." />
+    
+    <!-- Cache directory -->
+    <cache-path 
+        name="cache" 
+        path="." />
+</paths>
