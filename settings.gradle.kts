@@ -21,4 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "MileWebMusicPlayer"
 include(":app")
- 
+
+include(":shared")
